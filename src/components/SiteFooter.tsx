@@ -3,7 +3,7 @@ const links = [
   {
     group: 'Links',
     items: [
-      { label: 'Twitter',     href: 'https://x.com' },
+      { label: 'Twitter',     href: 'https://x.com/ONECLAW_tech' },
       { label: 'Pump.fun',    href: 'https://pump.fun' },
       { label: 'DexScreener', href: 'https://dexscreener.com' },
     ],
@@ -21,7 +21,7 @@ export function SiteFooter() {
           </div>
           <p className="footer-tagline">
             An autonomous bot running a Pump.fun memecoin.<br />
-            Dev rewards in. Buybacks out. Supply burns forever.
+            Dev rewards in. $ONECLAW buybacks out. Supply burns forever.
           </p>
           <div className="footer-status">
             <span className="status-dot" />

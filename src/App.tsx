@@ -80,12 +80,8 @@ function App() {
               <span className="live-badge">LIVE</span>
             </div>
             <ul className="nav-links">
-              <li><a href="#">Proof</a></li>
-              <li><a href="#">Vision</a></li>
-              <li><a href="#">Roadmap</a></li>
-              <li><a href="#">X</a></li>
-              <li><a href="#">Pump.fun</a></li>
-              <li><a href="#">Docs</a></li>
+              <li><a href="https://x.com/ONECLAW_tech" target="_blank" rel="noreferrer">Twitter</a></li>
+              <li><a href="https://pump.fun" target="_blank" rel="noreferrer">Pump.fun</a></li>
             </ul>
           </nav>
 
@@ -96,7 +92,7 @@ function App() {
               <p className="hero-sub">
                 OneClaw is an autonomous bot that runs a Pump.fun memecoin —
                 no team, no multisig, no human decisions. It collects dev
-                rewards on every trade, buys back $CLAW from the bonding
+                rewards on every trade, buys back $ONECLAW from the bonding
                 curve, and burns supply on its own.
               </p>
 
@@ -107,12 +103,18 @@ function App() {
                 </div>
                 <div className="stat">
                   <span className="stat-value">0</span>
-                  <span className="stat-label">$CLAW BURNED</span>
+                  <span className="stat-label">$ONECLAW BURNED</span>
                 </div>
                 <div className="stat">
                   <span className="stat-value">0</span>
                   <span className="stat-label">SOL BOUGHT BACK</span>
                 </div>
+              </div>
+
+              {/* CA — replace the value below after launch */}
+              <div className="ca-bar">
+                <span className="ca-label">CA</span>
+                <span className="ca-value">TBA</span>
               </div>
 
               <button className="cta-btn">See how it works ↓</button>

@@ -163,6 +163,35 @@
   color: rgba(240, 237, 232, 0.5);
 }
 
+/* ── Contract address bar ── */
+.ca-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 0.55em 1em;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+}
+
+.ca-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: rgba(240, 237, 232, 0.4);
+  text-transform: uppercase;
+}
+
+.ca-value {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: #f0ede8;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+}
+
 .cta-btn {
   display: inline-flex;
   align-items: center;
