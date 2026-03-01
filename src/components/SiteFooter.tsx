@@ -1,7 +1,13 @@
 const links = [
-  { group: 'Token',    items: ['Pump.fun', 'Birdeye', 'DexScreener', 'Solscan'] },
-  { group: 'Project',  items: ['Docs', 'Roadmap', 'Proof', 'Source'] },
-  { group: 'Community', items: ['X (Twitter)', 'Telegram', 'Discord'] },
+  { group: 'Project', items: ['Docs', 'Roadmap', 'Proof', 'Source'] },
+  {
+    group: 'Links',
+    items: [
+      { label: 'Twitter',     href: 'https://x.com' },
+      { label: 'Pump.fun',    href: 'https://pump.fun' },
+      { label: 'DexScreener', href: 'https://dexscreener.com' },
+    ],
+  },
 ]
 
 export function SiteFooter() {
@@ -28,9 +34,17 @@ export function SiteFooter() {
             <div className="footer-group" key={g.group}>
               <span className="footer-group-label">{g.group}</span>
               <ul>
-                {g.items.map((item) => (
-                  <li key={item}><a href="#">{item}</a></li>
-                ))}
+                {g.items.map((item) => {
+                  const label = typeof item === 'string' ? item : item.label
+                  const href  = typeof item === 'string' ? '#'   : item.href
+                  return (
+                    <li key={label}>
+                      <a href={href} target={href !== '#' ? '_blank' : undefined} rel="noreferrer">
+                        {label}
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           ))}

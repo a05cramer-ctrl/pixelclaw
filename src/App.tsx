@@ -106,11 +106,11 @@ function App() {
                   <span className="stat-label">DEV REWARD PER TRADE</span>
                 </div>
                 <div className="stat">
-                  <span className="stat-value">16.61M</span>
+                  <span className="stat-value">0</span>
                   <span className="stat-label">$CLAW BURNED</span>
                 </div>
                 <div className="stat">
-                  <span className="stat-value">6.82</span>
+                  <span className="stat-value">0</span>
                   <span className="stat-label">SOL BOUGHT BACK</span>
                 </div>
               </div>
