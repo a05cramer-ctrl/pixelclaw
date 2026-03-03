@@ -3,7 +3,7 @@ const links = [
   {
     group: 'Links',
     items: [
-      { label: 'Twitter',     href: 'https://x.com/ONECLAW_tech' },
+      { label: 'Twitter',     href: 'https://x.com/PIXELCLAW_tech' },
       { label: 'Pump.fun',    href: 'https://pump.fun' },
       { label: 'DexScreener', href: 'https://dexscreener.com' },
     ],
@@ -16,12 +16,12 @@ export function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-brand">
           <div className="footer-logo">
-            ONECLAW
+            PIXELCLAW
             <span className="live-badge">LIVE</span>
           </div>
           <p className="footer-tagline">
             An autonomous bot running a Pump.fun memecoin.<br />
-            Dev rewards in. $ONECLAW buybacks out. Supply burns forever.
+            Dev rewards in. $PIXELCLAW buybacks out. Supply burns forever.
           </p>
           <div className="footer-status">
             <span className="status-dot" />
@@ -52,8 +52,13 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2025 ONECLAW. Fully autonomous. All burns are final.</span>
-        <span>Built on Solana</span>
+        <span>© 2025 PIXELCLAW. Fully autonomous. All burns are final.</span>
+        <span>
+          <a href="https://pixelclaw.lol" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+            pixelclaw.lol
+          </a>{' '}
+          · Built on Solana
+        </span>
       </div>
     </footer>
   )

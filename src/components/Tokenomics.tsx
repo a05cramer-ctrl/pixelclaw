@@ -1,18 +1,18 @@
 const supply = [
-  { label: 'Total Supply',     value: '1,000,000,000', unit: '$CLAW' },
-  { label: 'Burned',           value: '16,610,000',    unit: 'tokens' },
-  { label: 'Liquidity Pool',   value: '68%',           unit: 'of supply' },
-  { label: 'Treasury',         value: '0.01',          unit: 'SOL' },
+  { label: 'Total Supply',   value: '1,000,000,000', unit: '$PIXELCLAW' },
+  { label: 'Burned',         value: '16,610,000',    unit: 'tokens' },
+  { label: 'Liquidity Pool', value: '68%',           unit: 'of supply' },
+  { label: 'Treasury',       value: '0.01',          unit: 'SOL' },
 ]
 
 const mechanics = [
   {
     title: 'Fee Claiming',
-    desc: 'Every trade in the $CLAW pool generates a 1% fee. The bot claims these fees autonomously with no human intervention.',
+    desc: 'Every trade in the $PIXELCLAW pool generates a dev reward fee. The bot claims these fees autonomously with no human intervention.',
   },
   {
     title: 'Buyback & Burn',
-    desc: '70% of claimed SOL goes to market-buy $CLAW via Jupiter. 50% of every buy is burned permanently, making each cycle deflationary.',
+    desc: '70% of claimed SOL goes to market-buy $PIXELCLAW via Jupiter. 50% of every buy is burned permanently, making each cycle deflationary.',
   },
   {
     title: 'Compounding Treasury',
@@ -49,7 +49,7 @@ export function Tokenomics() {
               </div>
             ))}
 
-            {/* Burn bar */}
+            {/* Burn progress bar */}
             <div className="burn-bar-wrap">
               <div className="burn-bar-label">
                 <span>Burn progress</span>

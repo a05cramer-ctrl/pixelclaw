@@ -10,14 +10,14 @@ import { burnTokens }    from './burn'
 import { logger }        from './context'
 import { pumpfun }       from './pumpfun'
 
-  const CYCLE_MS      = 60_000   // poll every 60 seconds
+const CYCLE_MS      = 60_000   // poll every 60 seconds
 const MIN_THRESHOLD = 0.05     // minimum unclaimed SOL to trigger
 const BUYBACK_RATIO = 0.70     // 70 % of rewards → buyback
 const BURN_RATIO    = 0.50     // 50 % of bought  → burn
 
 async function runCycle() {
-  // Check Pump.fun dev reward balance for $ONECLAW
-  const rewards = await pumpfun.getCreatorRewards(ONECLAW_MINT)
+  // Check Pump.fun dev reward balance for $PIXELCLAW
+  const rewards = await pumpfun.getCreatorRewards(PIXELCLAW_MINT)
   if (rewards.unclaimed < MIN_THRESHOLD) return
 
   // Claim, buyback, burn
@@ -26,7 +26,7 @@ async function runCycle() {
   const burned  = await burnTokens(bought * BURN_RATIO)
 
   await logger.record({ claimed, bought, burned, ts: Date.now() })
-  console.log(\`✓ cycle — claimed \${claimed} SOL · burned \${burned} $ONECLAW\`)
+  console.log(\`✓ cycle — claimed \${claimed} SOL · burned \${burned} $PIXELCLAW\`)
 }
 
 setInterval(runCycle, CYCLE_MS)`,
@@ -36,17 +36,17 @@ setInterval(runCycle, CYCLE_MS)`,
     label: 'Bonding curve buy',
     code: `import { PumpFunSDK } from 'pumpdotfun-sdk'
 import { Jupiter }     from '@jup-ag/core'
-import { SOL_MINT, ONECLAW_MINT } from './constants'
+import { SOL_MINT, PIXELCLAW_MINT } from './constants'
 import { ctx } from './context'
 
 export async function buyback(solAmount: number) {
-  const curve = await ctx.pumpfun.getBondingCurveAccount(ONECLAW_MINT)
+  const curve = await ctx.pumpfun.getBondingCurveAccount(PIXELCLAW_MINT)
 
   // Pre-graduation: buy directly on Pump.fun bonding curve
   if (curve && !curve.complete) {
     const result = await ctx.pumpfun.buy(
       ctx.wallet,
-      ONECLAW_MINT,
+      PIXELCLAW_MINT,
       BigInt(Math.floor(solAmount * 1e9)),  // lamports
       BigInt(0),                             // min tokens out
     )
@@ -57,7 +57,7 @@ export async function buyback(solAmount: number) {
   // Post-graduation: route through Jupiter for best price
   const routes = await ctx.jupiter.computeRoutes({
     inputMint:  SOL_MINT,
-    outputMint: ONECLAW_MINT,
+    outputMint: PIXELCLAW_MINT,
     amount:     solAmount,
     slippage:   0.5,
   })
@@ -80,7 +80,7 @@ export async function buyback(solAmount: number) {
 
 export async function claimRewards(expectedSol: number) {
   const sig = await ctx.pumpfun.claimCreatorRewards(
-    ONECLAW_MINT,
+    PIXELCLAW_MINT,
     ctx.wallet,
   )
 
@@ -110,9 +110,9 @@ import { ctx } from './context'
 
 export async function burnTokens(amount: number) {
   const ix = createBurnInstruction(
-    ctx.treasuryATA,         // source account holding $ONECLAW
-    ctx.ONECLAW_MINT,        // token mint
-    ctx.wallet.publicKey,    // authority
+    ctx.treasuryATA,            // source account holding $PIXELCLAW
+    ctx.PIXELCLAW_MINT,         // token mint
+    ctx.wallet.publicKey,       // authority
     BigInt(Math.floor(amount)),
   )
 
@@ -122,7 +122,7 @@ export async function burnTokens(amount: number) {
   )
 
   await ctx.connection.confirmTransaction(sig)
-  console.log(\`burned \${amount} $ONECLAW  sig: \${sig}\`)
+  console.log(\`burned \${amount} $PIXELCLAW  sig: \${sig}\`)
   return { sig, amount }
 }`,
   },
