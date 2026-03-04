@@ -127,7 +127,7 @@ function App() {
               <span className="live-badge">LIVE</span>
             </div>
             <ul className="nav-links">
-              <li><a href="https://x.com/PIXELCLAW_tech" target="_blank" rel="noreferrer">Twitter</a></li>
+              <li><a href="https://x.com/PIXELCLAW_devt" target="_blank" rel="noreferrer">Twitter</a></li>
               <li><a href="https://pump.fun" target="_blank" rel="noreferrer">Pump.fun</a></li>
             </ul>
           </nav>

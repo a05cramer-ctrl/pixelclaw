@@ -3,7 +3,7 @@ const links = [
   {
     group: 'Links',
     items: [
-      { label: 'Twitter',     href: 'https://x.com/PIXELCLAW_tech' },
+      { label: 'Twitter',     href: 'https://x.com/PIXELCLAW_devt' },
       { label: 'Pump.fun',    href: 'https://pump.fun' },
       { label: 'DexScreener', href: 'https://dexscreener.com' },
     ],
